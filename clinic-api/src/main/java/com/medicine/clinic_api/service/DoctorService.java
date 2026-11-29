@@ -85,7 +85,9 @@ public class DoctorService {
     }
 
     public List<DoctorResponseDTO> searchDoctorsByName(String name) {
-        return doctorRepository.findByFullNameContaining(name).stream().map(this::toResponse).toList();
+        return doctorRepository.findByFullNameContaining(name)
+                .stream()
+                .map(this::toResponse).toList();
     }
 
     public List<DoctorResponseDTO> searchDoctorsBySalaryGreaterThan(BigDecimal salary) {
