@@ -26,7 +26,7 @@ public class DoctorRequestDTO {
     private String phone;
 
     @NotBlank
-    @Size(max = 50, min = 50)
+    @Size(max = 50)
     private String licenseNumber;
 
     @NotNull
@@ -43,8 +43,9 @@ public class DoctorRequestDTO {
     @NotNull
     private LocalDate hireDate;
 
+    @PositiveOrZero
     private BigDecimal salary;
 
-    @NotBlank
+    @NotNull
     private Integer specialtyId;
 }

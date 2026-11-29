@@ -3,6 +3,7 @@ package com.medicine.clinic_api.controller;
 import com.medicine.clinic_api.dto.request.DoctorRequestDTO;
 import com.medicine.clinic_api.dto.response.DoctorResponseDTO;
 import com.medicine.clinic_api.service.DoctorService;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -61,7 +62,7 @@ public class DoctorController {
         return doctorService.getDoctorInSpeciality(specility_id);
     }
     @PostMapping
-    public DoctorResponseDTO createDoctor(@RequestBody DoctorRequestDTO request) {
+    public DoctorResponseDTO createDoctor(@Valid @RequestBody DoctorRequestDTO request) {
         return doctorService.createDoctor(request);
     }
 }
