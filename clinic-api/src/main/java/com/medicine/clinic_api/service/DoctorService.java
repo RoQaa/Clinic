@@ -98,9 +98,9 @@ public class DoctorService {
                 .toList();
     }
 
-    public List<DoctorResponseDTO> getDoctorInSpeciality(Integer specility_id) {
+    public List<DoctorResponseDTO> getDoctorInSpeciality(Integer specialtyId) {
         return doctorRepository
-                .findAllBySpecialty_Id(specility_id).stream()
+                .findAllBySpecialty_Id(specialtyId).stream()
                 .map(this::toResponse).toList();
     }
 

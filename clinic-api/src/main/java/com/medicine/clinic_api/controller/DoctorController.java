@@ -57,9 +57,9 @@ public class DoctorController {
         return doctorService.searchDoctorsBySalaryGreaterThan(min);
     }
 
-    @GetMapping("/specialty/{specility_id}")
-    public List<DoctorResponseDTO> getDoctorInSpeciality(@PathVariable Integer specility_id) {
-        return doctorService.getDoctorInSpeciality(specility_id);
+    @GetMapping("/specialty/{specialtyId}")
+    public List<DoctorResponseDTO> getDoctorInSpeciality(@PathVariable Integer specialtyId) {
+        return doctorService.getDoctorInSpeciality(specialtyId);
     }
     @PostMapping
     public DoctorResponseDTO createDoctor(@Valid @RequestBody DoctorRequestDTO request) {
