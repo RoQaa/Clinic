@@ -5,6 +5,7 @@ import com.medicine.clinic_api.dto.response.DoctorResponseDTO;
 import com.medicine.clinic_api.entity.Doctor;
 import com.medicine.clinic_api.entity.Specialty;
 import com.medicine.clinic_api.exception.DoctorNotFoundException;
+import com.medicine.clinic_api.exception.SpecialtyNotFoundException;
 import com.medicine.clinic_api.repository.DoctorRepository;
 import com.medicine.clinic_api.repository.SpecialtyRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,10 +30,15 @@ public class DoctorService {
         this.specialtyRepository = specialtyRepository;
     }
 
+    private DoctorResponseDTO toResponse(Doctor d) {
+        return new DoctorResponseDTO(d.getId(), d.getFullName(), d.getEmail(),
+                d.getSpecialty().getName(), d.isActive());
+    }
+
     public DoctorResponseDTO createDoctor(DoctorRequestDTO request) {
         Specialty specialty = specialtyRepository
                 .findById(request.getSpecialtyId())
-                .orElseThrow(() -> new RuntimeException("Specialty not found"));
+                .orElseThrow(() -> new SpecialtyNotFoundException("Specialty not found"));
 
         Doctor doctor = Doctor.builder()
                 .fullName(request.getFullName())
@@ -42,15 +48,7 @@ public class DoctorService {
                 .specialty(specialty)
                 .build();
 
-        Doctor saved = doctorRepository.save(doctor);
-        DoctorResponseDTO res = new DoctorResponseDTO(
-                saved.getId(),
-                saved.getFullName(),
-                saved.getEmail(),
-                saved.getSpecialty().getName(),
-                saved.isActive());
-        return res;
-
+        return toResponse(doctorRepository.save(doctor));
     }
 
     public Page<DoctorResponseDTO> getAllDoctors(
@@ -79,34 +77,36 @@ public class DoctorService {
 
         Page<Doctor> doctors = doctorRepository.findAll(pageable);
 
-        return doctors.map(doctor -> new DoctorResponseDTO(
-                doctor.getId(),
-                doctor.getFullName(),
-                doctor.getEmail(),
-                doctor.getSpecialty().getName(),
-                doctor.isActive()
-        ));
+        return doctors.map(this::toResponse);
     }
 
     public long getDoctorsCount() {
         return doctorRepository.count();
     }
 
-    public List<Doctor> searchDoctorsByName(String name) {
-        return doctorRepository.findByFullNameContaining(name);
+    public List<DoctorResponseDTO> searchDoctorsByName(String name) {
+        return doctorRepository.findByFullNameContaining(name)
+                .stream()
+                .map(this::toResponse).toList();
     }
 
-    public List<Doctor> searchDoctorsBySalaryGreaterThan(BigDecimal salary) {
-        return doctorRepository.findAllBySalaryGreaterThanAndActiveTrueOrderBySalaryDesc(salary);
+    public List<DoctorResponseDTO> searchDoctorsBySalaryGreaterThan(BigDecimal salary) {
+        return doctorRepository
+                .findAllBySalaryGreaterThanAndActiveTrueOrderBySalaryDesc(salary)
+                .stream()
+                .map(this::toResponse)
+                .toList();
     }
 
-    public List<Doctor> getDoctorInSpeciality(Integer specility_id) {
-        return doctorRepository.findAllBySpecialty_Id(specility_id);
+    public List<DoctorResponseDTO> getDoctorInSpeciality(Integer specialtyId) {
+        return doctorRepository
+                .findAllBySpecialty_Id(specialtyId).stream()
+                .map(this::toResponse).toList();
     }
 
-    public Doctor getDoctorById(Integer id) {
+    public DoctorResponseDTO getDoctorById(Integer id) {
         Doctor doc = doctorRepository.findById(id).orElseThrow(() -> new DoctorNotFoundException("Doctor not found"));
-        return doc;
+        return toResponse(doc);
     }
 
 }

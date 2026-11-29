@@ -174,3 +174,5 @@ VALUES
 (N'Mariam Ashraf', NULL, '01112345678', '1990-06-14', 'F', N'Alexandria', 'O+', '01198765432');
 
 select * from Patients
+
+ALTER TABLE doctors ADD CONSTRAINT chk_salary CHECK (salary >= 0);

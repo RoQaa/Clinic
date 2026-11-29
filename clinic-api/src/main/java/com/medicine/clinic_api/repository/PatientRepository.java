@@ -8,5 +8,4 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface PatientRepository extends JpaRepository<Patient,Integer> {
     Page<Patient> findByGender(String gender, Pageable pageable);
 
-    Page<Patient> findByBloodType(String bloodType,Pageable pageable);
 }

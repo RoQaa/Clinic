@@ -2,8 +2,8 @@ package com.medicine.clinic_api.controller;
 
 import com.medicine.clinic_api.dto.request.DoctorRequestDTO;
 import com.medicine.clinic_api.dto.response.DoctorResponseDTO;
-import com.medicine.clinic_api.entity.Doctor;
 import com.medicine.clinic_api.service.DoctorService;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,10 +23,7 @@ public class DoctorController {
         this.doctorService = doctorService;
     }
 
-    //  @GetMapping
-//    public List<Doctor> getAllDoctors() {
-//        return doctorService.getAllDoctors();
-//    }
+
     @GetMapping
     public Page<DoctorResponseDTO> getAllDoctors(
             @RequestParam(defaultValue = "0") @Min(0) Integer page,
@@ -38,33 +35,34 @@ public class DoctorController {
     }
 
     @GetMapping("/{id}")
-    public Doctor getDoctorByid(@PathVariable("id") Integer id){
+    public DoctorResponseDTO getDoctorByid(@PathVariable("id") Integer id){
         return doctorService.getDoctorById(id);
     }
+
     @GetMapping("/count")
     public long getDoctorsCount() {
         return doctorService.getDoctorsCount();
     }
 
-    //@RequestParam(required = false) String name
+
     @GetMapping("/search")
-    public List<Doctor> searchDoctorsByName(
+    public List<DoctorResponseDTO> searchDoctorsByName(
             @RequestParam(defaultValue = "") String name
     ) {
         return doctorService.searchDoctorsByName(name);
     }
 
     @GetMapping("/search/salary")
-    public List<Doctor> searchDoctorsBySalaryGreaterThan(@RequestParam BigDecimal min) {
+    public List<DoctorResponseDTO> searchDoctorsBySalaryGreaterThan(@RequestParam BigDecimal min) {
         return doctorService.searchDoctorsBySalaryGreaterThan(min);
     }
 
-    @GetMapping("/specialty/{specility_id}")
-    public List<Doctor> getDoctorInSpeciality(@PathVariable Integer specility_id) {
-        return doctorService.getDoctorInSpeciality(specility_id);
+    @GetMapping("/specialty/{specialtyId}")
+    public List<DoctorResponseDTO> getDoctorInSpeciality(@PathVariable Integer specialtyId) {
+        return doctorService.getDoctorInSpeciality(specialtyId);
     }
     @PostMapping
-    public DoctorResponseDTO createDoctor(@RequestBody DoctorRequestDTO request) {
+    public DoctorResponseDTO createDoctor(@Valid @RequestBody DoctorRequestDTO request) {
         return doctorService.createDoctor(request);
     }
 }

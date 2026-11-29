@@ -35,16 +35,7 @@ public class PatientController {
         return patientService.getAllPatients(page, size, sortBy, direction, gender);
     }
 
-    //TODO: test in postman with Ai
-    @GetMapping
-    public Page<PatientResponseDTO> getAllPatientByBloodType(@RequestParam(value = "bloodType", defaultValue = "") @Pattern(regexp = "(?i)^(O|A|B|AB)$") String bloodType,
-                                                             @RequestParam(value = "page", defaultValue = "0") @Min(0) Integer page,
-                                                             @RequestParam(value = "size", defaultValue = "10") @Min(1) @Max(100) Integer size,
-                                                             @RequestParam(value = "sortBy", defaultValue = "id") @Pattern(regexp = "^(id|fullName|email|gender|createdAt)$") String sortBy,
-                                                             @RequestParam(value = "direction", defaultValue = "desc") @Pattern(regexp = "(?i)^(asc|desc)$") String direction
-    ) {
-        return patientService.getAllPatientByBloodType(bloodType, page, size, sortBy, direction);
-    }
+
 
     @GetMapping("/{id}")
     public PatientResponseDTO getPatientById(@PathVariable("id") Integer id) {
