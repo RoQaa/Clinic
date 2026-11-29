@@ -11,7 +11,6 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @Getter
 @Setter
-@ToString
 public class PatientRequestDTO {
 
     @NotBlank

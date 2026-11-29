@@ -142,27 +142,6 @@ public class PatientService {
         return new OkResponseDTO("success", "Patient updated successfully");
     }
 
-    public Page<PatientResponseDTO> getAllPatientByBloodType(String bloodType,
-                                                             Integer page,
-                                                             Integer size,
-                                                             String sortBy,
-                                                             String direction
-    ) {
-        Sort sort = direction.equalsIgnoreCase("desc")
-                ? Sort.by(sortBy).descending()
-                : Sort.by(sortBy).ascending();
-        Pageable pageable = PageRequest.of(page, size, sort);
-        Page<Patient> result;
-        if (bloodType != null && !bloodType.isBlank()) {
-            result = patientRepository.findByGender(bloodType, pageable);
-        } else {
-            result = patientRepository.findAll(pageable);
-        }
-        return result.map(item -> new PatientResponseDTO(item.getId(),
-                item.getFullName(),
-                item.getEmail(),
-                item.getGender(),
-                item.getCreatedAt()));
-    }
+
 
 }
