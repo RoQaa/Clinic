@@ -1,8 +1,19 @@
 # Clinic
 
-Clinic Mangment System
+Clinic Management System
+
+
 
 \## How to run
 
-clone project then open it on your IDE then mvn install
+1.install JDK version 21
+2. Microsoft SQL Server
+
+3\. Database called Clinic
+
+4\. use ./mvnw insted of mvn
+
+5\. Open terminal in clinic-api
+
+6\. type ./mvnw spring-boot:run
 
