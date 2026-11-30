@@ -35,7 +35,7 @@ public class DoctorController {
     }
 
     @GetMapping("/{id}")
-    public DoctorResponseDTO getDoctorByid(@PathVariable("id") Integer id){
+    public DoctorResponseDTO getDoctorById(@PathVariable("id") Integer id){
         return doctorService.getDoctorById(id);
     }
 
@@ -58,7 +58,7 @@ public class DoctorController {
     }
 
     @GetMapping("/specialty/{specialtyId}")
-    public List<DoctorResponseDTO> getDoctorInSpeciality(@PathVariable Integer specialtyId) {
+    public List<DoctorResponseDTO> getDoctorsBySpecialty(@PathVariable Integer specialtyId) {
         return doctorService.getDoctorInSpeciality(specialtyId);
     }
     @PostMapping
