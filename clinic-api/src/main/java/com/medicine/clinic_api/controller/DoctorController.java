@@ -59,7 +59,7 @@ public class DoctorController {
 
     @GetMapping("/specialty/{specialtyId}")
     public List<DoctorResponseDTO> getDoctorsBySpecialty(@PathVariable Integer specialtyId) {
-        return doctorService.getDoctorInSpeciality(specialtyId);
+        return doctorService.getDoctorsBySpecialty(specialtyId);
     }
     @PostMapping
     public DoctorResponseDTO createDoctor(@Valid @RequestBody DoctorRequestDTO request) {
