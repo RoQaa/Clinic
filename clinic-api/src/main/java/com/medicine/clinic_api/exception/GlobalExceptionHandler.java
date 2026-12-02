@@ -68,8 +68,8 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(response);
     }
 
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<ErrorResponseDTO> handleIllegalArgumentException(IllegalArgumentException ex) {
+    @ExceptionHandler(InvalidSortFieldException.class)
+    public ResponseEntity<ErrorResponseDTO> handleInvalidSortFieldException(InvalidSortFieldException ex) {
         ErrorResponseDTO error = new ErrorResponseDTO(HttpStatus.BAD_REQUEST.value(),
                 List.of(ex.getMessage()),
                 LocalDateTime.now());
