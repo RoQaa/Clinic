@@ -5,6 +5,7 @@ import com.medicine.clinic_api.dto.response.DoctorResponseDTO;
 import com.medicine.clinic_api.entity.Doctor;
 import com.medicine.clinic_api.entity.Specialty;
 import com.medicine.clinic_api.exception.DoctorNotFoundException;
+import com.medicine.clinic_api.exception.InvalidSortFieldException;
 import com.medicine.clinic_api.exception.SpecialtyNotFoundException;
 import com.medicine.clinic_api.repository.DoctorRepository;
 import com.medicine.clinic_api.repository.SpecialtyRepository;
@@ -63,7 +64,7 @@ public class DoctorService {
 
         for (String field : sortBy) {
             if (!ALLOWED_SORT_FIELDS.contains(field))
-                throw new IllegalArgumentException("Invalid sort field: " + field);
+                throw new InvalidSortFieldException("Invalid sort field: " + field);
         }
         for (int i = 0; i < sortBy.size(); i++) {
 
