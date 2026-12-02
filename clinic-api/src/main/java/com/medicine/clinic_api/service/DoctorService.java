@@ -17,9 +17,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 @Service
 public class DoctorService {
@@ -116,4 +114,11 @@ public class DoctorService {
         return toResponse(doc);
     }
 
+    public Map<String, Long> countDoctorsBySpecialty() {
+        Map<String, Long> map = new HashMap<>();
+        for (Doctor doctor : doctorRepository.findAll()) {
+            map.merge(doctor.getSpecialty().getName(), 1L, Long::sum);
+        }
+        return map;
+    }
 }
