@@ -115,7 +115,7 @@ public class DoctorService {
     }
 
     public Map<String, Long> countDoctorsBySpecialty() {
-        Map<String, Long> map = new HashMap<>();
+        Map<String, Long> map = new TreeMap<>();
         for (Doctor doctor : doctorRepository.findAll()) {
             map.merge(doctor.getSpecialty().getName(), 1L, Long::sum);
         }
