@@ -18,9 +18,11 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 @Service
 public class DoctorService {
+    private static final Set<String> ALLOWED_SORT_FIELDS = Set.of("id", "fullName", "email");
     private final DoctorRepository doctorRepository;
     private final SpecialtyRepository specialtyRepository;
 
@@ -59,6 +61,10 @@ public class DoctorService {
     ) {
         List<Sort.Order> orders = new ArrayList<>();
 
+        for (String field : sortBy) {
+            if (!ALLOWED_SORT_FIELDS.contains(field))
+                throw new IllegalArgumentException("Invalid sort field: " + field);
+        }
         for (int i = 0; i < sortBy.size(); i++) {
 
             String field = sortBy.get(i);
