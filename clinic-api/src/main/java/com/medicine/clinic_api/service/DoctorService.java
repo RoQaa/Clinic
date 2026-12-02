@@ -64,7 +64,7 @@ public class DoctorService {
 
         for (String field : sortBy) {
             if (!ALLOWED_SORT_FIELDS.contains(field))
-                throw new InvalidSortFieldException("Invalid sort field: " + field);
+                throw new InvalidSortFieldException(field);
         }
         for (int i = 0; i < sortBy.size(); i++) {
 
