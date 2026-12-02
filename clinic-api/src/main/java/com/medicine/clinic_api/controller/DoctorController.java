@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/doctors")
@@ -35,7 +36,7 @@ public class DoctorController {
     }
 
     @GetMapping("/{id}")
-    public DoctorResponseDTO getDoctorById(@PathVariable("id") Integer id){
+    public DoctorResponseDTO getDoctorById(@PathVariable("id") Integer id) {
         return doctorService.getDoctorById(id);
     }
 
@@ -61,8 +62,14 @@ public class DoctorController {
     public List<DoctorResponseDTO> getDoctorsBySpecialty(@PathVariable Integer specialtyId) {
         return doctorService.getDoctorsBySpecialty(specialtyId);
     }
+
     @PostMapping
     public DoctorResponseDTO createDoctor(@Valid @RequestBody DoctorRequestDTO request) {
         return doctorService.createDoctor(request);
+    }
+
+    @GetMapping("/count-by-specialty")
+    public Map<String, Long> countDoctorsBySpecialty() {
+        return doctorService.countDoctorsBySpecialty();
     }
 }
